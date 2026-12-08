@@ -8,8 +8,8 @@ jobs:
     name: Terraform Format
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: hashicorp/setup-terraform@v3
+      - uses: actions/checkout@v7
+      - uses: hashicorp/setup-terraform@v4
         with:
           terraform_version: "1.9.5"
       - name: Check formatting
@@ -19,6 +19,6 @@ jobs:
     name: YAML
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Check formatting
-        uses: karancode/yamllint-github-action@v2.1.1
+        uses: karancode/yamllint-github-action@fdef6bc189425ecc84cc4543b2674566c0827053    # Pinned at v2.1.1

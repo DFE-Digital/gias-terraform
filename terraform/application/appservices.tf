@@ -27,7 +27,7 @@ module "edubase_web_app" {
   service_name                   = var.service_name
   service_short                  = var.service_short
   config_short                   = var.config_short
-  service_plan_id                = module.service_plan["web-plan"].id
+  service_plan_id                = module.service_plan["java-plan"].id
   subnet_id                      = module.network.apps_subnet
   create_log_analytics_workspace = true
   logs = {
@@ -104,7 +104,7 @@ module "edubase_web_app_api" {
   service_name               = var.service_name
   service_short              = var.service_short
   config_short               = var.config_short
-  service_plan_id            = module.service_plan["api-plan"].id
+  service_plan_id            = module.service_plan["java-plan"].id
   subnet_id                  = module.network.apps_subnet
   log_analytics_workspace_id = module.edubase_web_app.workspace_id
   logs = {
@@ -181,7 +181,7 @@ module "gias_web_app" {
   service_name               = var.service_name
   service_short              = var.service_short
   config_short               = var.config_short
-  service_plan_id            = module.service_plan["web-plan"].id
+  service_plan_id            = module.service_plan["net-plan"].id
   subnet_id                  = module.network.apps_subnet
   log_analytics_workspace_id = module.edubase_web_app.workspace_id
   logs = {
@@ -322,7 +322,7 @@ module "dfe-signinsimulator" {
   service_name               = var.service_name
   service_short              = var.service_short
   config_short               = var.config_short
-  service_plan_id            = module.service_plan["api-plan"].id
+  service_plan_id            = module.service_plan["sign-in-simulator-plan"].id
   log_analytics_workspace_id = module.edubase_web_app.workspace_id
   logs = {
     http_logs = {
